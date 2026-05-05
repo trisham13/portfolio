@@ -1,0 +1,465 @@
+:root {
+    --yellow: #FDC435;
+    --yellow-bg: #FFC637;
+    --bg: #F9FAFF;
+    --white: #FFFFFF;
+    --text-high: #25282B;
+    --text-med: #828282;
+    --line: #25282B;
+    --side-pad: clamp(20px, 8vw, 120px);
+  }
+  
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background: var(--bg);
+    color: var(--text-high);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* ===== HEADER ===== */
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+    padding: 0 var(--side-pad);
+    position: relative;
+    z-index: 10;
+  }
+  
+  .logo {
+    font-family: 'Comfortaa', cursive;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 180%;
+    color: var(--text-high);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  
+  .nav {
+    display: flex;
+    gap: clamp(20px, 4vw, 48px);
+  }
+  
+  .nav a {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    font-size: clamp(15px, 1.25vw, 18px);
+    line-height: 28px;
+    color: var(--text-high);
+    text-decoration: none;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  
+  .nav a:hover {
+    opacity: 0.65;
+  }
+  
+  /* ===== HERO SECTION ===== */
+  
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+  }
+  
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--side-pad);
+    min-height: calc(100vh - 56px);
+    position: relative;
+  }
+  
+  .hero-intro {
+    width: 45%;
+    max-width: 560px;
+    min-width: 0;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .hero-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: clamp(16px, 1.4vw, 20px);
+    line-height: 27px;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+  
+  .hero-intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(32px, 4.4vw, 64px);
+    line-height: 120%;
+    color: var(--text-high);
+  }
+  
+  .hero-description {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    font-size: clamp(16px, 1.65vw, 24px);
+    line-height: 150%;
+    color: var(--text-med);
+    margin-top: 20px;
+  }
+  
+  .hero-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  
+  .btn {
+    display: inline-flex;
+    align-items: flex-start;
+    padding: 8px 24px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: clamp(15px, 1.25vw, 18px);
+    line-height: 150%;
+    text-decoration: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  
+  .btn:hover {
+    opacity: 0.85;
+  }
+  
+  .btn-primary {
+    background: var(--yellow);
+    color: var(--text-high);
+    border: none;
+  }
+  
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-high);
+    border: 2px solid var(--line);
+  }
+  
+  /* Yellow vector blob — scales with viewport, overflow:visible lets
+     the organic path extend beyond the SVG box. hero-section clips at
+     screen edges so it's always flush top + right. */
+.hero-blob {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-55%);
+  width: 50vw;
+  aspect-ratio: 720 / 629;
+  overflow: visible;
+  z-index: 0;
+}
+
+/* Hero image wrapper — vertically centered with a slight upward
+   shift so the image bottom aligns with the description area. */
+.hero-image-wrapper {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-60%);
+  width: 50%;
+  max-width: 720px;
+  aspect-ratio: 720 / 629;
+  z-index: 1;
+  overflow: visible;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  border: none;
+  outline: none;
+  display: block;
+}
+  
+  /* ===== PROJECTS / EXPERIENCES ===== */
+  
+  .projects {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px var(--side-pad) 60px;
+    gap: 65px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  
+  .section-heading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3.3vw, 48px);
+    line-height: 1.5;
+    text-align: center;
+    color: var(--text-high);
+  }
+  
+  .accent-bar {
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: var(--yellow);
+    border-radius: 2px;
+  }
+  
+  /* Project cards — flex ratios instead of fixed widths */
+  .project-card {
+    display: flex;
+    width: 100%;
+    max-width: 992px;
+    border-radius: 24px;
+    overflow: hidden;
+    filter: drop-shadow(0px 6px 64px rgba(112, 144, 176, 0.1));
+  }
+  
+  .project-card.reverse {
+    flex-direction: row-reverse;
+  }
+  
+  .project-info {
+    flex: 1.9;
+    min-width: 0;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(24px, 4vw, 52px);
+  }
+  
+  .project-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(24px, 2.8vw, 40px);
+    line-height: 150%;
+    color: var(--text-high);
+    margin-bottom: 24px;
+  }
+  
+  .project-body {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 150%;
+    color: var(--text-med);
+  }
+  
+  .project-body p {
+    margin-bottom: 8px;
+  }
+  
+  .project-body ul {
+    padding-left: 20px;
+  }
+  
+  .project-body li {
+    margin-bottom: 4px;
+  }
+  
+  .project-image {
+    flex: 1;
+    min-width: 0;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  /* Resume CTA */
+  .resume-cta {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(18px, 2vw, 30px);
+    line-height: 1.3;
+    text-align: center;
+    color: var(--text-high);
+  }
+  
+  .resume-cta a {
+    color: var(--yellow);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  
+  .resume-cta a:hover {
+    opacity: 0.8;
+  }
+  
+  /* ===== FOOTER ===== */
+  
+  .footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px var(--side-pad) 48px;
+    gap: 12px;
+  }
+  
+  .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(28px, 2.8vw, 40px);
+    line-height: 1.8;
+    text-align: center;
+    color: var(--text-med);
+  }
+  
+  .contact-detail {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    font-size: clamp(16px, 1.25vw, 18px);
+    line-height: 28px;
+    color: var(--text-med);
+    text-align: center;
+  }
+  
+  .social-icons {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+  }
+  
+  .social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: var(--line);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  
+  .social-icon:hover {
+    opacity: 0.65;
+  }
+  
+  .copyright {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+    color: var(--text-med);
+    margin-top: 20px;
+  }
+  
+  /* ===== RESPONSIVE — Tablet ===== */
+  
+  @media (max-width: 768px) {
+    .hero {
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 40px;
+      padding-bottom: 0;
+      min-height: auto;
+      gap: 0;
+    }
+  
+    .hero-intro {
+      width: 100%;
+      max-width: none;
+      text-align: center;
+      align-items: center;
+    }
+  
+  .hero-image-wrapper {
+    position: relative;
+    width: 85%;
+    max-width: 420px;
+    margin: 40px auto 0;
+    right: auto;
+    top: auto;
+    transform: none;
+  }
+  
+  .hero-blob {
+    width: 80vw;
+    right: -15vw;
+    top: 0;
+    transform: none;
+  }
+  
+    .hero-buttons {
+      justify-content: center;
+    }
+  
+    .projects {
+      gap: 40px;
+    }
+  
+    .project-card,
+    .project-card.reverse {
+      flex-direction: column;
+      max-width: 520px;
+    }
+  
+    .project-image {
+      min-height: 240px;
+      max-height: 300px;
+    }
+  
+    .project-info h3 {
+      margin-bottom: 16px;
+    }
+  }
+  
+  /* ===== RESPONSIVE — Small phone ===== */
+  
+  @media (max-width: 400px) {
+    .nav {
+      gap: 12px;
+    }
+  
+    .hero-intro h1 {
+      font-size: 28px;
+    }
+  
+    .hero-description {
+      font-size: 15px;
+    }
+  
+    .btn {
+      padding: 8px 18px;
+      font-size: 15px;
+    }
+  }  
